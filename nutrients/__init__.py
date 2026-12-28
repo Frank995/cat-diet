@@ -19,6 +19,7 @@ from .kelp import TABLE as KELP_TABLE
 from .mackerel_canned import TABLE as CANNED_MACKEREL_TABLE
 from .mealworms_flour import TABLE as MEALWORMS_TABLE
 from .mussels import TABLE as MUSSELS_TABLE
+from .pork_apple_crumble import TABLE as PORK_APPLE_CRUMBLE_TABLE
 from .spirulina import TABLE as SPIRULINA_TABLE
 from .sunflower_oil import TABLE as SUNFLOWER_OIL_TABLE
 from .wheat_germ_oil import TABLE as WHEAT_GERM_OIL_TABLE
@@ -46,6 +47,7 @@ __all__ = [
     "KELP_TABLE",
     "MEALWORMS_TABLE",
     "MUSSELS_TABLE",
+    "PORK_APPLE_CRUMBLE_TABLE",
     "SPIRULINA_TABLE",
     "SUNFLOWER_OIL_TABLE",
     "WHEAT_GERM_OIL_TABLE",

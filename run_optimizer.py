@@ -99,13 +99,20 @@ ENABLE_MUSSELS = True  # boiled; optional & capped low on fish days, excluded fr
 ALLOW_MUSSELS_ON_CHICKEN = False  # set True if you want mussels optional on chicken days
 
 # Kitchen, palatability & eco-friendly rules.
-MAX_INSECT_FLOUR_G_PER_DAY = 15.0  # egg+insect omelette day insect flour cap (g/day)
+MAX_INSECT_FLOUR_G_PER_DAY = 10.0  # egg+insect omelette day insect flour cap (g/day)
 MIN_INSECT_FLOUR_G_PER_EGG_DAY = 1.0  # egg+insect omelette day includes insect flour
 EGG_G = 50.0  # edible weight of one whole egg
 EGGS_PER_OMELETTE_RANGE = (1, 2)  # integer whole eggs per egg+insect day
 MIN_OMELETTE_YEAST_G = 2.0  # tasty nutritional yeast minimum in omelette to mask insect flours
 MIN_OMELETTE_GHEE_G = 1.0  # heat-stable butterfat for frying omelette & palatability
+OMELETTE_TOPPER_G = 5.0  # dried pork & apple crumble mixed into raw omelette (0 to disable)
 MIN_DAILY_CULINARY_OIL_G = 1.0  # mandatory culinary oil/fat sum (sunflower + wheat_germ + ghee) every day
+MIN_DAILY_TAURINE_PREMIX_MG = 250.0  # vet-recommended daily taurine supplement (0 for optimizer minimum)
+
+# Chicken shopping ratio: 1 full breast (2 fillets ~350 g) : 2 thighs (~220 g) -> thigh/breast ~ 0.64.
+# Upper bound avoids needing more than 2 thighs per full breast; lower bound ensures both thighs get used.
+MAX_CHICKEN_THIGH_TO_BREAST_RATIO: float | None = 0.64
+MIN_CHICKEN_THIGH_TO_BREAST_RATIO: float | None = 0.50
 
 # Fish palatability & cost rules:
 #   User already feeds 200 g cod + 85 g mackerel (2.35:1) happily; cod alone is bland,
@@ -133,7 +140,7 @@ VERIFY_RAW_TABLES = True  # re-verify all constraints directly from raw nutrient
 # 2.  ADVANCED -- FEDIAF basis, tolerances, portion bounds, weights, solver
 # =============================================================================
 DIET_FORM = "wet"  # moisture > 60 % -> FEDIAF "wet" taurine & selenium columns
-DENSITY_BASIS = "conservative"  # "conservative" (75-col) | "auto"
+DENSITY_BASIS = "auto"  # "conservative" (75-col) | "auto" (Sirio actual MER=103 -> 100-col)
 MIN_SAFETY = 1.00  # extra multiplier on every FEDIAF minimum (maxima never scaled)
 
 # FEDIAF §3.2.1: +10 % essential AA margin when protein digestibility >= 80 %
@@ -1161,6 +1168,18 @@ FOOD_SPECS: list[Food] = [
         hi=8.0,
         category="omelette_sup",
     ),
+    Food(
+        "pork_apple_crumble",
+        "dried pork & apple (omelette)",
+        "PORK_APPLE_CRUMBLE_TABLE",
+        ("egg",),
+        prep="cooked",
+        water_loss=OMELETTE_WATER_LOSS,
+        lo=OMELETTE_TOPPER_G,
+        hi=OMELETTE_TOPPER_G,
+        enabled=OMELETTE_TOPPER_G > 0.0,
+        category="omelette_topper",
+    ),
     # ---- Chicken day ONLY ---------------------------------------------------
     Food(
         "chicken_breast",
@@ -1364,6 +1383,7 @@ class Premix:
     allowed_meals: tuple[str, ...]
     uniform_daily: bool
     cost_weight: float
+    min_mg: float = 0.0
 
 
 PREMIX: list[Premix] = [
@@ -1377,7 +1397,7 @@ PREMIX: list[Premix] = [
         uniform_daily=False,
         cost_weight=W_PREMIX_OTHER,
     ),
-    # Taurine available every day (uniform daily dose).
+    # Taurine available every day (uniform daily dose; vet-recommended floor configurable).
     Premix(
         "taurine",
         "taurine (pure)",
@@ -1386,6 +1406,7 @@ PREMIX: list[Premix] = [
         allowed_meals=ALL_MEAL_KEYS,
         uniform_daily=True,
         cost_weight=W_PREMIX_OTHER,
+        min_mg=MIN_DAILY_TAURINE_PREMIX_MG,
     ),
     # Purified vitamin E available every day, minimized "as little as possible" (user A3).
     # 1 mg dl-alpha-tocopheryl acetate = 1.0 IU exactly (FEDIAF Table VII-14).
@@ -1646,13 +1667,13 @@ def _build_scip(
     for p in PREMIX:
         if p.uniform_daily:
             pm_daily[p.slug] = model.addVar(
-                f"pm_daily_{p.slug}_mg", vtype="C", lb=0.0, ub=p.max_mg
+                f"pm_daily_{p.slug}_mg", vtype="C", lb=p.min_mg, ub=p.max_mg
             )
         else:
             for mkey in active_keys:
                 if mkey in p.allowed_meals:
                     pm_meal[(mkey, p.slug)] = model.addVar(
-                        f"pm_{mkey}_{p.slug}_mg", vtype="C", lb=0.0, ub=p.max_mg
+                        f"pm_{mkey}_{p.slug}_mg", vtype="C", lb=p.min_mg, ub=p.max_mg
                     )
 
     # ---- assemble meal & weekly linear expressions --------------------------
@@ -1746,6 +1767,19 @@ def _build_scip(
             scip.quicksum(chicken_flesh) >= MIN_CHICKEN_MEAT_G,
             name="chicken_min_flesh",
         )
+    if ("chicken", "chicken_thigh") in x_meal and ("chicken", "chicken_breast") in x_meal:
+        if MAX_CHICKEN_THIGH_TO_BREAST_RATIO is not None:
+            model.addCons(
+                x_meal[("chicken", "chicken_thigh")]
+                <= MAX_CHICKEN_THIGH_TO_BREAST_RATIO * x_meal[("chicken", "chicken_breast")],
+                name="chicken_thigh_breast_max",
+            )
+        if MIN_CHICKEN_THIGH_TO_BREAST_RATIO is not None:
+            model.addCons(
+                x_meal[("chicken", "chicken_thigh")]
+                >= MIN_CHICKEN_THIGH_TO_BREAST_RATIO * x_meal[("chicken", "chicken_breast")],
+                name="chicken_thigh_breast_min",
+            )
     chicken_organs = [
         x_meal[("chicken", k)]
         for k in ("chicken_liver", "chicken_heart", "beef_liver", "beef_heart", "beef_spleen")
@@ -2235,11 +2269,11 @@ def highs_cross_check_tier1_l1(schedule: Schedule) -> dict:
     v_pmmeal: dict[tuple[str, str], int] = {}
     for p in PREMIX:
         if p.uniform_daily:
-            v_pmdaily[p.slug] = add_var(f"pm_daily_{p.slug}", 0.0, p.max_mg)
+            v_pmdaily[p.slug] = add_var(f"pm_daily_{p.slug}", p.min_mg, p.max_mg)
         else:
             for mk in active_keys:
                 if mk in p.allowed_meals:
-                    v_pmmeal[(mk, p.slug)] = add_var(f"pm_{mk}_{p.slug}", 0.0, p.max_mg)
+                    v_pmmeal[(mk, p.slug)] = add_var(f"pm_{mk}_{p.slug}", p.min_mg, p.max_mg)
 
     # Meal linear maps: {col_id: coeff}
     def meal_food_items(mk: str) -> list[tuple[int, float, str]]:
@@ -2334,6 +2368,25 @@ def highs_cross_check_tier1_l1(schedule: Schedule) -> dict:
     ]
     if ch_flesh:
         add_row({c: 1.0 for c in ch_flesh}, MIN_CHICKEN_MEAT_G, INF)
+    if ("chicken", "chicken_thigh") in v_xmeal and ("chicken", "chicken_breast") in v_xmeal:
+        if MAX_CHICKEN_THIGH_TO_BREAST_RATIO is not None:
+            add_row(
+                {
+                    v_xmeal[("chicken", "chicken_thigh")]: 1.0,
+                    v_xmeal[("chicken", "chicken_breast")]: -MAX_CHICKEN_THIGH_TO_BREAST_RATIO,
+                },
+                -INF,
+                0.0,
+            )
+        if MIN_CHICKEN_THIGH_TO_BREAST_RATIO is not None:
+            add_row(
+                {
+                    v_xmeal[("chicken", "chicken_thigh")]: 1.0,
+                    v_xmeal[("chicken", "chicken_breast")]: -MIN_CHICKEN_THIGH_TO_BREAST_RATIO,
+                },
+                0.0,
+                INF,
+            )
     ch_org = [
         v_xmeal[("chicken", k)]
         for k in ("chicken_liver", "chicken_heart", "beef_liver", "beef_heart", "beef_spleen")
@@ -2561,7 +2614,7 @@ def audit_solution_from_raw_tables(sol: dict) -> dict:
             if foods.get("kelp", 0.0) > MAX_KELP_FISH_G + tol:
                 violations.append(f"Fish day kelp > {MAX_KELP_FISH_G} g")
         if mk != "egg":
-            for fk in ("egg", "bsfl", "mealworms", "yeast"):
+            for fk in ("egg", "bsfl", "mealworms", "yeast", "pork_apple_crumble"):
                 if foods.get(fk, 0.0) > tol:
                     violations.append(f"Egg-only food {fk} appeared on {mk} day")
             if pms.get("salt", 0.0) > tol:
@@ -2578,9 +2631,26 @@ def audit_solution_from_raw_tables(sol: dict) -> dict:
                 if foods.get(fk, 0.0) > tol:
                     violations.append(f"Chicken-only food {fk} appeared on {mk} day")
         else:
-            ch_flesh_g = foods.get("chicken_breast", 0.0) + foods.get("chicken_thigh", 0.0)
+            ch_br = foods.get("chicken_breast", 0.0)
+            ch_th = foods.get("chicken_thigh", 0.0)
+            ch_flesh_g = ch_br + ch_th
             if ch_flesh_g < MIN_CHICKEN_MEAT_G - tol:
                 violations.append(f"Chicken day flesh meat < {MIN_CHICKEN_MEAT_G} g")
+            if CHICKEN_CUTS_ENABLED["chicken_breast"] and CHICKEN_CUTS_ENABLED["chicken_thigh"]:
+                if (
+                    MAX_CHICKEN_THIGH_TO_BREAST_RATIO is not None
+                    and ch_th > MAX_CHICKEN_THIGH_TO_BREAST_RATIO * ch_br + tol
+                ):
+                    violations.append(
+                        f"Chicken thigh ({ch_th:.1f}g) exceeds {MAX_CHICKEN_THIGH_TO_BREAST_RATIO:.2f}x breast ({ch_br:.1f}g)"
+                    )
+                if (
+                    MIN_CHICKEN_THIGH_TO_BREAST_RATIO is not None
+                    and ch_th < MIN_CHICKEN_THIGH_TO_BREAST_RATIO * ch_br - tol
+                ):
+                    violations.append(
+                        f"Chicken thigh ({ch_th:.1f}g) below {MIN_CHICKEN_THIGH_TO_BREAST_RATIO:.2f}x breast ({ch_br:.1f}g)"
+                    )
             ch_hrt = foods.get("chicken_heart", 0.0)
             ch_liv = foods.get("chicken_liver", 0.0)
             if not (ch_hrt <= tol or abs(ch_hrt - CHICKEN_HEART_UNIT_G) <= tol):
@@ -2606,6 +2676,12 @@ def audit_solution_from_raw_tables(sol: dict) -> dict:
             violations.append(
                 f"Mandatory daily culinary oil/fat < {MIN_DAILY_CULINARY_OIL_G} g on {mk} day: {cul_oil_g:.3f} g"
             )
+        for p in PREMIX:
+            if mk in p.allowed_meals and p.min_mg > 0.0:
+                if pms.get(p.slug, 0.0) < p.min_mg - tol:
+                    violations.append(
+                        f"Premix {p.slug} on {mk} day < min {p.min_mg:.1f} mg: {pms.get(p.slug, 0.0):.2f} mg"
+                    )
 
         # Insect flour cap on egg day
         if mk == "egg":
@@ -2779,6 +2855,7 @@ def _print_meal_block(mk: str, label: str, days: int, sol: dict, ma: dict) -> No
         "bsfl",
         "mealworms",
         "yeast",
+        "pork_apple_crumble",
         "chicken_breast",
         "chicken_thigh",
         "chicken_liver",
@@ -3029,7 +3106,7 @@ def report(sol: dict, audit: dict) -> None:
     print(
         f"Data note   : {audit['weekly_unitemized_prot']:.1f} g/day "
         f"({100 * audit['weekly_unitemized_prot'] / max(prot, 1e-9):.1f}% of protein) is in "
-        "proteins['others'] (unitemized AAs in canned mackerel / cod roe / mealworms Arg+Trp)."
+        "proteins['others'] (unitemized AAs in canned mackerel / cod roe / mealworms Arg+Trp / pork+apple topper)."
     )
 
     # ---- shortfalls / excesses / data blind spots ---------------------------
