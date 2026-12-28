@@ -42,6 +42,12 @@ Notes:
     - Individual PUFA leaves (0.480 g/113 g) exceed USDA's rounded PUFA total (0.479
       g) by 0.001 g; polyunsaturated['others'] is clamped to 0.0 and fats['others'] is
       reconciled against total fat.
+    - Iodine (0.001 mg/100 g = 1.0 ug/100 g) is a conservative consensus for raw chicken
+      breast (USDA/FDA/ODS 1.2 ug/100 g roasted, German BLS 0.7 ug/100 g, Matvaretabellen
+      0-1 ug/100 g), reconciled inside total ash.
+    - Taurine (15.9 mg/100 g wet weight = 159 mg/kg) is sourced from Spitze et al. (2003),
+      Journal of Animal Physiology and Animal Nutrition 87: 251-262 (Table 1, raw boneless
+      skinless chicken breast).
 """
 
 TABLE = {
@@ -107,6 +113,7 @@ TABLE = {
     "ashes": {
         "calcium": 5.30973,
         "copper": 0.0353982,
+        "iodine": 0.001000,
         "iron": 0.371681,
         "magnesium": 28.3186,
         "manganese": 0.0106195,
@@ -115,7 +122,7 @@ TABLE = {
         "selenium": 0.0227965,
         "sodium": 45.1327,
         "zinc": 0.681416,
-        "others": 505.958,
+        "others": 505.957,
     },
     "carbs": {
         "fibers": {
@@ -140,6 +147,7 @@ TABLE = {
         "betaine": 6.99115,
         "choline": 82.1239,
         "cholesterol": 72.5664,
+        "taurine": 15.9000,
     },
     "water": 73.9027,
 }

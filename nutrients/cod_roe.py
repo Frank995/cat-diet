@@ -7,6 +7,14 @@ Basis: 100 g raw roe, wet weight.
 Units:
     proteins, fats, carbs, water : g / 100 g
     ashes, vitamins, others      : mg / 100 g
+
+Notes:
+    - Matvaretabellen does not itemize amino acids or choline for raw cod roe; total protein
+      is placed in proteins['others'].
+    - Fatty acid isomers: palmitoleic (C16:1 n-7), oleic (C18:1 n-9), arachidonic (C20:4 n-6),
+      EPA (C20:5 n-3), and DHA (C22:6 n-3) follow Matvaretabellen; minor marine fatty acids
+      (C20:1 n-9, C22:1 n-11, C22:5 n-3 DPA) and phospholipid headgroups sit in fats['others'].
+    - Iodine (0.195 mg/100 g = 195 ug/100 g) is directly analyzed in Matvaretabellen.
 """
 
 TABLE = {

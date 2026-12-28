@@ -39,6 +39,10 @@ Notes:
       (C20:4 n-6).
     - Docosapentaenoic n-3 acid (C22:5 n-3, DPA) is stored under its IUPAC trivial
       name clupanodonic_acid (distinct from the n-6 isomer osbond_acid, C22:5 n-6).
+    - Iodine (0.0015 mg/100 g = 1.5 ug/100 g) is the midpoint of ANSES CIQUAL raw lean beef
+      steak (0.9-1.0 ug/100 g) and German BLS raw beef (2.0 ug/100 g), reconciled inside ash.
+    - Taurine (31.3 mg/100 g wet weight = 313 mg/kg) is sourced from Spitze et al. (2003),
+      Journal of Animal Physiology and Animal Nutrition 87: 251-262 (Table 1, raw lean beef).
 """
 
 TABLE = {
@@ -80,6 +84,7 @@ TABLE = {
     "ashes": {
         "calcium": 8.84956,
         "copper": 0.0707965,
+        "iodine": 0.001500,
         "iron": 1.84956,
         "magnesium": 23.0088,
         "manganese": 0.00884956,
@@ -88,7 +93,7 @@ TABLE = {
         "selenium": 0.0210973,
         "sodium": 54.8673,
         "zinc": 3.61062,
-        "others": 1044.0,
+        "others": 1043.9985,
     },
     "carbs": {
         "fibers": {
@@ -111,6 +116,7 @@ TABLE = {
         "betaine": 7.61062,
         "choline": 65.1327,
         "cholesterol": 54.8673,
+        "taurine": 31.3000,
     },
     "water": 73.4159,
 }

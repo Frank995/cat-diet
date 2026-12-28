@@ -29,6 +29,11 @@ Notes:
       monounsaturated/polyunsaturated sum to the label's total fat.
     - Iron and all vitamin levels reflect product fortification and are sourced from the
       label, not the literature, which reports no comparable natural concentrations.
+    - Proximate sum note: sections sum to 102.67 g/100 g because the commercial label's
+      rounded macros (47 g protein + 5 g fat + 39 g carbs = 91 g) are combined with literature
+      moisture (6.2 g) and ash (5.47 g); Energy Feelings labels also omit unfortified K/Mg/Zn.
+    - Iodine is 0.0 (unfortified Saccharomyces cerevisiae biomass contains negligible iodine
+      unless explicitly iodized).
 """
 
 TABLE = {
@@ -76,6 +81,7 @@ TABLE = {
         "arsenic": 0.026,
         "cadmium": 0.083,
         "calcium": 189.9,
+        "iodine": 0.000000,
         "mercury": 0.004,
         "phosphorus": 1115.1,
         "sodium": 70.74,

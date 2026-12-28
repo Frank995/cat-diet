@@ -23,6 +23,12 @@ Notes:
       n-9, with minor cis-vaccenic C18:1 n-7), C18:2 to linoleic_acid (C18:2 n-6),
       C18:3 to alpha_linolenic_acid (C18:3 n-3; trace GLA may be included in USDA's
       undifferentiated 18:3), and C20:4 to arachidonic_acid (C20:4 n-6).
+    - Iodine (0.002 mg/100 g = 2.0 ug/100 g) is a low-confidence poultry offal estimate
+      aligned with Matvaretabellen raw chicken liver and mammalian heart (2 ug/100 g),
+      as USDA/CIQUAL/Frida/BLS do not index standalone chicken heart iodine; reconciled
+      inside total ash.
+    - Taurine (117.9 mg/100 g wet weight = 1,179 mg/kg) is sourced from Spitze et al. (2003),
+      Journal of Animal Physiology and Animal Nutrition 87: 251-262 (raw chicken heart).
 """
 
 TABLE = {
@@ -70,6 +76,7 @@ TABLE = {
     "ashes": {
         "calcium": 16.3934,
         "copper": 0.327869,
+        "iodine": 0.002000,
         "iron": 5.90164,
         "magnesium": 16.3934,
         "manganese": 0.0819672,
@@ -78,7 +85,7 @@ TABLE = {
         "selenium": 0.0042623,
         "sodium": 81.9672,
         "zinc": 6.55738,
-        "others": 331.389,
+        "others": 331.387,
     },
     "carbs": {
         "fibers": {
@@ -99,6 +106,7 @@ TABLE = {
     },
     "others": {
         "cholesterol": 131.148,
+        "taurine": 117.900,
     },
     "water": 73.6066,
 }

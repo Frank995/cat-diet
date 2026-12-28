@@ -28,6 +28,7 @@ Notes:
       carbs['others'] (which would falsely inflate NFE/calories) or ashes['others']
       (which would exceed declared crude ash). In run_optimizer.py, configure with
       mass_from_table=False (as done for eggshells).
+    - Iodine is 0.0 (steamed de-gelatinized bone mineral matrix contains negligible/unreported iodine).
 """
 
 TABLE = {
@@ -48,6 +49,7 @@ TABLE = {
     },
     "ashes": {
         "calcium": 23800.0,
+        "iodine": 0.000000,
         "phosphorus": 17600.0,
         "sodium": 20.0000,
         "others": 31180.0,

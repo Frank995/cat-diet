@@ -1,11 +1,15 @@
-"""
-Nutritional values of wild Atlantic cod (Gadus morhua) based on:
-
+"""Nutritional values of wild Atlantic cod (Gadus morhua) based on:
 
 - Jensen, I.-J., et al. "Nutritional content and bioactive properties of wild and
   farmed cod (Gadus morhua L.) subjected to food preparation."
   Journal of Food Composition and Analysis 31.2 (2013): 212-216.
 - https://www.nutritionvalue.org/Fish%2C_raw%2C_Atlantic%2C_cod_nutritional_value.html
+  (USDA SR Legacy NDB 15015).
+- Nerhus, I., et al. (2018) "Iodine content of six fish species, Norwegian dairy products
+  and hen's egg" & Norwegian Matvaretabellen (216 ug/100 g), Danish Frida (~200-250 ug/100 g),
+  ANSES CIQUAL (~120 ug/100 g), and USDA-FDA-ODS (131 ug/100 g Pacific cod) for cod iodine.
+- Ackman marine lipid GLC literature for Gadus morhua C20:1 (20:1 n-9 gondoic predominating
+  4:1-10:1 over 20:1 n-11 gadoleic) and C22:5 n-3 DPA (clupanodonic acid).
 
 Basis: 100 g raw Atlantic cod, wet weight.
 
@@ -16,6 +20,15 @@ Units:
 Notes:
     - NutritionValue reports cystine rather than cysteine. The cystine value
       was converted using 1 g cystine = 1.0084 g cysteine before averaging.
+    - Fatty acid isomer corrections:
+      * C22:5 reassigned from osbond_acid (C22:5 n-6) to clupanodonic_acid (C22:5 n-3, DPA),
+        matching USDA NDB 15015 and Jensen et al. (2013).
+      * C20:1 reassigned from gadoleic_acid (C20:1 n-11) to gondoic_acid (C20:1 n-9), which
+        predominates 4:1-10:1 over minor co-eluting gadoleic acid (C20:1 n-11) in North Atlantic
+        Gadus morhua lipids (Ackman GLC analyses).
+    - Iodine (0.180 mg/100 g = 180 ug/100 g) is a conservative European consensus for wild
+      Atlantic cod (Matvaretabellen 216 ug, Frida ~220 ug, CIQUAL ~120 ug; note high natural
+      catch-ground variability documented by Nerhus et al. 2018), reconciled inside total ash.
 """
 
 TABLE = {
@@ -50,7 +63,7 @@ TABLE = {
         "monounsaturated": {
             "palmitoleic_acid": 0.016470588,
             "oleic_acid": 0.061176471,
-            "gadoleic_acid": 0.015294118,
+            "gondoic_acid": 0.015294118,
             "cetoleic_acid": 0.003529412,
             "others": 0.000000000,
         },
@@ -60,7 +73,7 @@ TABLE = {
             "stearidonic_acid": 0.001176471,
             "arachidonic_acid": 0.022352941,
             "timnodonic_acid": 0.063529412,
-            "osbond_acid": 0.010588235,
+            "clupanodonic_acid": 0.010588235,
             "cervonic_acid": 0.120000000,
             "others": 0.008235294,
         },
@@ -69,6 +82,7 @@ TABLE = {
     "ashes": {
         "calcium": 16.0000,
         "copper": 0.0235294,
+        "iodine": 0.180000,
         "iron": 0.376471,
         "magnesium": 32.0000,
         "manganese": 0.0152941,
@@ -77,7 +91,7 @@ TABLE = {
         "selenium": 0.0331059,
         "sodium": 54.0000,
         "zinc": 0.447059,
-        "others": 513.457482,
+        "others": 513.277482,
     },
     "carbs": {
         "fibers": {

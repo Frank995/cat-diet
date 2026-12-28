@@ -32,6 +32,10 @@ Notes:
       reconciled against total fat.
     - Lycopene (0.0176367 mg/100 g) is a non-provitamin-A carotenoid and is placed in
       others (matching lutein_zeaxanthin in eggs.py).
+    - Iodine (0.002 mg/100 g = 2.0 ug/100 g) is sourced from Norwegian Matvaretabellen
+      ("Hjerte, rå": 2 ug/100 g), reconciled inside total ash.
+    - Taurine (65.2 mg/100 g wet weight = 652 mg/kg) is sourced from Spitze et al. (2003),
+      Journal of Animal Physiology and Animal Nutrition 87: 251-262 (Table 1, raw beef heart).
 """
 
 TABLE = {
@@ -68,6 +72,7 @@ TABLE = {
     "ashes": {
         "calcium": 7.05467,
         "copper": 0.388007,
+        "iodine": 0.002000,
         "iron": 4.30335,
         "magnesium": 21.164,
         "manganese": 0.0352734,
@@ -76,7 +81,7 @@ TABLE = {
         "selenium": 0.0217989,
         "sodium": 98.7654,
         "zinc": 1.69312,
-        "others": 462.694,
+        "others": 462.692,
     },
     "carbs": {
         "fibers": {
@@ -99,6 +104,7 @@ TABLE = {
     "others": {
         "cholesterol": 123.457,
         "lycopene": 0.0176367,
+        "taurine": 65.2000,
     },
     "water": 77.1076,
 }

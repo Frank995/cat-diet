@@ -34,6 +34,13 @@ Notes:
       glycogen and are placed in carbs['others'].
     - Lycopene (0.039823 mg/100 g) is a non-provitamin-A carotenoid and is placed in
       others (matching lutein_zeaxanthin in eggs.py).
+    - Iodine (0.002 mg/100 g = 2.0 ug/100 g) is sourced from Norwegian Matvaretabellen
+      ("Lever, kylling, rå": 2 ug/100 g), reconciled inside total ash.
+    - Taurine (110.0 mg/100 g wet weight = 1,100 mg/kg) is sourced from Spitze et al. (2003),
+      Journal of Animal Physiology and Animal Nutrition 87: 251-262 (raw chicken liver).
+    - Vitamin B8 / biotin (0.150 mg/100 g = 150 ug/100 g raw wet weight) is conservatively
+      moisture-adjusted (x 0.80) from Staggs et al. (2004), Journal of Food Composition and
+      Analysis 17: 767-776 (microwaved chicken liver: 187.2 ug/100 g via HPLC/avidin binding).
 """
 
 TABLE = {
@@ -87,6 +94,7 @@ TABLE = {
     "ashes": {
         "calcium": 7.9646,
         "copper": 0.495575,
+        "iodine": 0.002000,
         "iron": 8.99115,
         "magnesium": 18.5841,
         "manganese": 0.254867,
@@ -95,7 +103,7 @@ TABLE = {
         "selenium": 0.0546018,
         "sodium": 70.7965,
         "zinc": 2.67257,
-        "others": 424.699,
+        "others": 424.697,
     },
     "carbs": {
         "fibers": {
@@ -113,6 +121,7 @@ TABLE = {
         "vitamin_b3": 9.72832,
         "vitamin_b5": 6.23274,
         "vitamin_b6": 0.853097,
+        "vitamin_b8": 0.150000,
         "vitamin_b9": 0.587611,
         "vitamin_b12": 0.0165841,
         "vitamin_c": 17.8761,
@@ -124,6 +133,7 @@ TABLE = {
         "choline": 194.425,
         "cholesterol": 345.133,
         "lycopene": 0.039823,
+        "taurine": 110.000,
     },
     "water": 76.4602,
 }

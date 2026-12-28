@@ -276,6 +276,9 @@ VITAMIN_TIERS = {
     "vitamin_e_gamma_tocopherol": "moderate",
     "vitamin_e_delta_tocopherol": "moderate",
     "vitamin_e_alpha_tocotrienol": "moderate",
+    "vitamin_e_beta_tocotrienol": "moderate",
+    "vitamin_e_gamma_tocotrienol": "moderate",
+    "vitamin_e_delta_tocotrienol": "moderate",
     "vitamin_k1": "minimal",
     "vitamin_k2": "minimal",
 }

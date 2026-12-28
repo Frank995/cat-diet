@@ -38,6 +38,15 @@ Notes:
       exactly to the source.
     - Carbohydrates (3.89381 g/100 g, 0 g fiber, 0 g sugars) represent hepatic
       glycogen and are placed in carbs['others'].
+    - Iodine (0.003 mg/100 g = 3.0 ug/100 g) is sourced from Norwegian Matvaretabellen
+      ("Lever, storfe, rå": 3 ug/100 g; consistent with BLS/Fineli raw beef liver 1-3 ug/100 g;
+      note USDA-FDA-ODS pan-cooked beef liver is higher at 16 ug/100 g partly from moisture loss
+      and cooking medium), reconciled inside total ash.
+    - Taurine (68.8 mg/100 g wet weight = 688 mg/kg) is sourced from Spitze et al. (2003),
+      Journal of Animal Physiology and Animal Nutrition 87: 251-262 (Table 1, raw liver).
+    - Vitamin B8 / biotin (0.0333 mg/100 g = 33.3 ug/100 g raw wet weight) is conservatively
+      moisture-adjusted (x 0.80) from Staggs et al. (2004), Journal of Food Composition and
+      Analysis 17: 767-776 (microwaved beef liver: 41.6 ug/100 g).
 """
 
 TABLE = {
@@ -93,6 +102,7 @@ TABLE = {
     "ashes": {
         "calcium": 5.30973,
         "copper": 9.75221,
+        "iodine": 0.003000,
         "iron": 4.90265,
         "magnesium": 17.6991,
         "manganese": 0.309735,
@@ -101,7 +111,7 @@ TABLE = {
         "selenium": 0.0396991,
         "sodium": 69.0265,
         "zinc": 4.0,
-        "others": 498.695,
+        "others": 498.692,
     },
     "carbs": {
         "fibers": {
@@ -119,6 +129,7 @@ TABLE = {
         "vitamin_b3": 13.1752,
         "vitamin_b5": 7.17257,
         "vitamin_b6": 1.08319,
+        "vitamin_b8": 0.033300,
         "vitamin_b9": 0.290265,
         "vitamin_b12": 0.0593009,
         "vitamin_c": 1.32743,
@@ -131,6 +142,7 @@ TABLE = {
         "betaine": 4.42478,
         "choline": 333.274,
         "cholesterol": 275.221,
+        "taurine": 68.8000,
     },
     "water": 70.8142,
 }

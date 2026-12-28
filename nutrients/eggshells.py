@@ -14,6 +14,7 @@ Notes:
     - Trace elements reported below detection limits in the source
       (Al, B, Cd, Hg, V, Pb) have been omitted to avoid misrepresenting
       threshold limits as exact nutritional content.
+    - Iodine is 0.0 (demembranized calcified eggshell contains negligible/undetectable iodine).
 """
 
 TABLE = {
@@ -36,6 +37,7 @@ TABLE = {
     },
     "ashes": {
         "calcium": 40100.0,
+        "iodine": 0.000000,
         "magnesium": 450.000,
         "phosphorus": 99.0000,
         "strontium": 37.2000,

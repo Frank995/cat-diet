@@ -31,6 +31,17 @@ Notes:
       was averaged to a rough midpoint (~130 mg/100 g); treat this value as
       low-confidence.
     - Cystine converted to cysteine (x 1.0084)
+    - Vitamin B12 bioavailability correction: Watanabe et al. (1999), Journal of Agricultural
+      and Food Chemistry 47(11): 4736-4741 demonstrated that ~83% of the microbiologically
+      assayed corrinoids in Spirulina (total 0.101 mg/100 g in raw literature tables) is
+      biologically inactive pseudovitamin B12 (7-adeninyl cobamide) that does not bind
+      mammalian intrinsic factor. Only the ~17% biologically active cobalamin fraction
+      (0.01717 mg/100 g) is retained here so the optimizer never over-credits inactive B12.
+    - Fatty acid isomers verified: gamma-linolenic acid (GLA, C18:3 n-6) is the signature
+      trienoic PUFA of Arthrospira spp. (unlike land plants/ALA).
+    - Iodine (0.020 mg/100 g = 20 ug/100 g) is a conservative freshwater cyanobacterium
+      baseline (commercial freshwater Arthrospira varies ~15-180 ug/100 g by growth medium,
+      orders of magnitude lower than marine macroalgae/kelp); reconciled inside total ash.
 """
 
 TABLE = {
@@ -77,6 +88,7 @@ TABLE = {
     "ashes": {
         "calcium": 118.500,
         "copper": 6.09800,
+        "iodine": 0.020000,
         "iron": 40.2500,
         "magnesium": 180.000,
         "manganese": 2.02500,
@@ -86,7 +98,7 @@ TABLE = {
         "sodium": 540.500,
         "zinc": 2.65000,
         "chloride": 420.000,
-        "others": 4730.20,
+        "others": 4730.18,
     },
     "carbs": {
         "fibers": {
@@ -103,7 +115,7 @@ TABLE = {
         "vitamin_b5": 2.10000,
         "vitamin_b6": 0.369000,
         "vitamin_b9": 0.0695000,
-        "vitamin_b12": 0.101000,
+        "vitamin_b12": 0.0171700,
         "vitamin_c": 10.0900,
         "vitamin_e_alpha_tocopherol": 5.00000,
         "vitamin_k1": 0.0255400,

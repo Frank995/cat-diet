@@ -1,6 +1,14 @@
-"""Nutritional values of raw blue mussels from:
+"""Nutritional values of raw blue mussels (Mytilus edulis) from:
 
-https://www.nutritionvalue.org/Mollusks%2C_raw%2C_blue%2C_mussel_nutritional_value.html
+- https://www.nutritionvalue.org/Mollusks%2C_raw%2C_blue%2C_mussel_nutritional_value.html
+- USDA SR Legacy NDB 15164 ("Mollusks, mussel, blue, raw").
+- Norwegian Food Composition Table (Matvaretabellen, "Blåskjell, rå": 150 ug iodine/100 g) &
+  ANSES CIQUAL (France, raw mussel: 138 ug iodine/100 g).
+- Spitze, A. R., Wong, D. L., Rogers, Q. R., & Fascetti, A. J. (2003). "Taurine concentrations
+  in animal feed ingredients; cooking influences taurine content." Journal of Animal Physiology
+  and Animal Nutrition 87(7-8): 251-262 (Table 1, raw blue mussels: 6,550 mg/kg wet weight).
+- Marine bivalve lipid literature for Mytilus edulis C20:1 (gondoic n-9 with minor n-11/n-7)
+  and C22:5 n-3 DPA (clupanodonic acid).
 
 Basis: 100 g raw blue mussel, wet weight, normalized from the source's
 150 g serving (factor 0.666667).
@@ -8,6 +16,17 @@ Basis: 100 g raw blue mussel, wet weight, normalized from the source's
 Units:
     proteins, fats, carbs, water : g / 100 g
     ashes, vitamins, others      : mg / 100 g
+
+Notes:
+    - Fatty acid isomer corrections:
+      * C20:1 resolved from undifferentiated eicosenoic_acid_C20_1 to gondoic_acid (C20:1 n-9),
+        the predominant C20:1 isomer in Mytilus edulis (minor cold-water trophic C20:1 n-11
+        gadoleic and C20:1 n-7 isomers co-elute in USDA's undifferentiated 20:1 row).
+      * C22:5 reassigned from osbond_acid (C22:5 n-6) to clupanodonic_acid (C22:5 n-3, DPA),
+        matching USDA NDB 15164 (22:5 n-3 DPA).
+    - Iodine (0.144 mg/100 g = 144 ug/100 g) is the mean of Matvaretabellen (150 ug/100 g) and
+      ANSES CIQUAL (138 ug/100 g) for raw blue mussels, reconciled inside total ash.
+    - Taurine (655.0 mg/100 g wet weight) is sourced from Spitze et al. (2003), Table 1.
 """
 
 TABLE = {
@@ -42,7 +61,7 @@ TABLE = {
         "monounsaturated": {
             "palmitoleic_acid": 0.138000,
             "oleic_acid": 0.204667,
-            "eicosenoic_acid_C20_1": 0.138000,
+            "gondoic_acid": 0.138000,
             "cetoleic_acid": 0.026000,
             "others": 0.000000,
         },
@@ -52,7 +71,7 @@ TABLE = {
             "stearidonic_acid": 0.0353333,
             "arachidonic_acid": 0.0700000,
             "timnodonic_acid": 0.188000,
-            "osbond_acid": 0.0220000,
+            "clupanodonic_acid": 0.0220000,
             "cervonic_acid": 0.253333,
             "others": 0.000000,
         },
@@ -61,6 +80,7 @@ TABLE = {
     "ashes": {
         "calcium": 26.0000,
         "copper": 0.0933333,
+        "iodine": 0.144000,
         "iron": 3.94667,
         "magnesium": 34.0000,
         "manganese": 3.40000,
@@ -69,7 +89,7 @@ TABLE = {
         "selenium": 0.0448000,
         "sodium": 286.000,
         "zinc": 1.60000,
-        "others": 714.585,
+        "others": 714.441,
     },
     "carbs": {
         "fibers": {
@@ -94,6 +114,7 @@ TABLE = {
     "others": {
         "choline": 65.0000,
         "cholesterol": 28.0000,
+        "taurine": 655.000,
     },
     "water": 80.5800,
 }

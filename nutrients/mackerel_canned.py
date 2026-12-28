@@ -17,9 +17,12 @@ Units:
 Notes:
     - No amino acid breakdown is reported in the source; total protein is placed in
       proteins['others'].
-    - Total ash is omitted in the NutritionValue.org CSV (so ashes['others'] is 0.0;
-      USDA NDB 15048 reports 1.73 g/100 g total ash, largely chloride from canning
-      salt).
+    - Total ash is omitted in the NutritionValue.org CSV; USDA SR Legacy NDB 15048 reports
+      1.73 g/100 g (1,730 mg/100 g) total ash (largely chloride from canning salt), so
+      ashes['others'] is reconciled to 574.873 mg/100 g (bringing total weight to 100.39 g).
+    - Iodine (0.030 mg/100 g = 30 ug/100 g) is the midpoint of European seafood survey data
+      for jack/horse mackerel (Trachurus spp.: 15-45 ug/100 g wet weight; pelagic mackerel
+      carries substantially less iodine than demersal gadoids like cod).
     - Vitamin D (9.9 mcg / 135 g) is listed without D2/D3 split; in marine fish it is
       cholecalciferol (vitamin_d3).
     - C16:1 (hexadecenoic) is assigned to palmitoleic_acid (C16:1 n-7) and C18:1
@@ -73,6 +76,7 @@ TABLE = {
     "ashes": {
         "calcium": 240.741,
         "copper": 0.148148,
+        "iodine": 0.030000,
         "iron": 2.03704,
         "magnesium": 37.037,
         "phosphorus": 300.741,
@@ -80,7 +84,7 @@ TABLE = {
         "selenium": 0.0377037,
         "sodium": 379.259,
         "zinc": 1.02222,
-        "others": 0.000000,
+        "others": 574.873,
     },
     "carbs": {
         "fibers": {

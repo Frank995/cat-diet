@@ -21,6 +21,9 @@ Notes:
     - Individual MUFA leaves (0.034 + 0.193 = 0.227 g/28.35 g) exceed USDA's rounded
       MUFA total (0.221 g) by 0.006 g per 1 oz serving; monounsaturated['others'] is
       clamped to 0.0 and fats['others'] is reconciled against total fat.
+    - Iodine (0.002 mg/100 g = 2.0 ug/100 g) is a low-confidence mammalian offal estimate
+      aligned with Matvaretabellen raw beef heart (2 ug) and raw beef liver (3 ug), as
+      USDA/CIQUAL/Frida/BLS do not index standalone beef spleen iodine; reconciled inside ash.
 """
 
 TABLE = {
@@ -67,6 +70,7 @@ TABLE = {
     "ashes": {
         "calcium": 10.582,
         "copper": 0.176367,
+        "iodine": 0.002000,
         "iron": 44.5503,
         "magnesium": 21.164,
         "manganese": 0.0740741,
@@ -75,7 +79,7 @@ TABLE = {
         "selenium": 0.0621869,
         "sodium": 84.6561,
         "zinc": 2.1164,
-        "others": 485.649,
+        "others": 485.647,
     },
     "carbs": {
         "fibers": {
