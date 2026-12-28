@@ -1,5 +1,13 @@
 from .algal_oil import TABLE as ALGAL_OIL_TABLE
+from .beef_heart import TABLE as BEEF_HEART_TABLE
+from .beef_liver import TABLE as BEEF_LIVER_TABLE
+from .beef_spleen import TABLE as BEEF_SPLEEN_TABLE
+from .beef_strip_steak import TABLE as BEEF_STRIP_STEAK_TABLE
 from .bsfl import TABLE as BSFL_TABLE
+from .canned_mackerel import TABLE as CANNED_MACKEREL_TABLE
+from .chicken_breast import TABLE as CHICKEN_BREAST_TABLE
+from .chicken_heart import TABLE as CHICKEN_HEART_TABLE
+from .chicken_liver import TABLE as CHICKEN_LIVER_TABLE
 from .cod import TABLE as COD_TABLE
 from .cod_liver_oil import TABLE as COD_LIVER_OIL_TABLE
 from .cod_roe import TABLE as COD_ROE_TABLE
@@ -13,7 +21,15 @@ from .yeast import TABLE as YEAST_TABLE
 
 __all__ = [
     "ALGAL_OIL_TABLE",
+    "BEEF_HEART_TABLE",
+    "BEEF_LIVER_TABLE",
+    "BEEF_SPLEEN_TABLE",
+    "BEEF_STRIP_STEAK_TABLE",
     "BSFL_TABLE",
+    "CANNED_MACKEREL_TABLE",
+    "CHICKEN_BREAST_TABLE",
+    "CHICKEN_HEART_TABLE",
+    "CHICKEN_LIVER_TABLE",
     "COD_LIVER_OIL_TABLE",
     "COD_ROE_TABLE",
     "COD_TABLE",

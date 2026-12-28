@@ -277,6 +277,7 @@ VITAMIN_TIERS = {
     "vitamin_e_delta_tocopherol": "moderate",
     "vitamin_e_alpha_tocotrienol": "moderate",
     "vitamin_k1": "minimal",
+    "vitamin_k2": "minimal",
 }
 
 OTHERS_TIERS = {
@@ -293,6 +294,7 @@ OTHERS_TIERS = {
     "squalene": "moderate",
     "chlorophyll_a": "high",
     "lutein_zeaxanthin": "moderate",
+    "lycopene": "moderate",
     "phycocyanin": "high",
     # phenolics and flavonoids
     "apigenin": "moderate",
